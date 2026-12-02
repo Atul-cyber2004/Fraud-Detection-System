@@ -1,0 +1,143 @@
+{
+  "feature_columns": [
+    "amount",
+    "hour_of_day",
+    "day_of_week",
+    "is_weekend",
+    "category_encoded",
+    "distance_km",
+    "amount_to_median_ratio",
+    "txn_count_1h",
+    "txn_count_6h",
+    "txn_count_24h",
+    "total_spend_1h",
+    "total_spend_6h",
+    "total_spend_24h",
+    "avg_spend_24h",
+    "time_since_last_txn_seconds",
+    "amt_zscore_24h",
+    "unique_merchants_24h",
+    "unique_categories_24h"
+  ],
+  "best_model": "xgboost",
+  "best_version": "xgb_20261202_132128",
+  "anomaly_version": "iforest_20261202_132143",
+  "evaluation": "temporal_split",
+  "train_file": "fraudTrain.csv (2019-01 to 2020-06)",
+  "test_file": "fraudTest.csv (2020-06 to 2020-12)",
+  "metrics": {
+    "auc_roc": 0.9988066328687455,
+    "auc_pr": 0.9521407090855596,
+    "precision_at_050": 0.4812586765386395,
+    "recall_at_050": 0.9696969696969697,
+    "f1_at_050": 0.643265811040668
+  },
+  "all_model_metrics": {
+    "xgboost": {
+      "version": "xgb_20261202_132128",
+      "auc_roc": 0.9988,
+      "auc_pr": 0.9521,
+      "precision": 0.4813,
+      "recall": 0.9697,
+      "f1": 0.6433,
+      "threshold_sweep": {
+        "0.3": {
+          "precision": 0.3726,
+          "recall": 0.9744,
+          "f1": 0.5391,
+          "tp": 2090,
+          "fp": 3519,
+          "fn": 55,
+          "tn": 550055,
+          "total_flagged": 5609,
+          "total_missed": 55
+        },
+        "0.4": {
+          "precision": 0.4284,
+          "recall": 0.972,
+          "f1": 0.5947,
+          "tp": 2085,
+          "fp": 2782,
+          "fn": 60,
+          "tn": 550792,
+          "total_flagged": 4867,
+          "total_missed": 60
+        },
+        "0.5": {
+          "precision": 0.4813,
+          "recall": 0.9697,
+          "f1": 0.6433,
+          "tp": 2080,
+          "fp": 2242,
+          "fn": 65,
+          "tn": 551332,
+          "total_flagged": 4322,
+          "total_missed": 65
+        },
+        "0.6": {
+          "precision": 0.5393,
+          "recall": 0.9655,
+          "f1": 0.6921,
+          "tp": 2071,
+          "fp": 1769,
+          "fn": 74,
+          "tn": 551805,
+          "total_flagged": 3840,
+          "total_missed": 74
+        },
+        "0.7": {
+          "precision": 0.5981,
+          "recall": 0.959,
+          "f1": 0.7367,
+          "tp": 2057,
+          "fp": 1382,
+          "fn": 88,
+          "tn": 552192,
+          "total_flagged": 3439,
+          "total_missed": 88
+        },
+        "0.8": {
+          "precision": 0.6704,
+          "recall": 0.9501,
+          "f1": 0.7861,
+          "tp": 2038,
+          "fp": 1002,
+          "fn": 107,
+          "tn": 552572,
+          "total_flagged": 3040,
+          "total_missed": 107
+        },
+        "0.9": {
+          "precision": 0.7579,
+          "recall": 0.9385,
+          "f1": 0.8386,
+          "tp": 2013,
+          "fp": 643,
+          "fn": 132,
+          "tn": 552931,
+          "total_flagged": 2656,
+          "total_missed": 132
+        }
+      }
+    },
+    "logistic_regression": {
+      "version": "lr_20261202_130629",
+      "auc_roc": 0.9664,
+      "auc_pr": 0.2813,
+      "precision": 0.0954,
+      "recall": 0.8858,
+      "f1": 0.1723
+    },
+    "isolation_forest": {
+      "version": "iforest_20261202_132143",
+      "auc_roc": 0.9541,
+      "auc_pr": 0.2475,
+      "precision": 0.0945,
+      "recall": 0.7571,
+      "f1": 0.168
+    }
+  },
+  "test_samples": 555719,
+  "test_fraud_count": 2145,
+  "test_fraud_rate": 0.00386
+}
